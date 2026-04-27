@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora do rafa teste 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f4f9; }
+        .calc-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { color: #ff0808; text-align: center; }
+        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #eb0a0a; }
+        #resultado { margin-top: 15px; font-weight: bold; color: #e93333; text-align: center; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="calc-card">
+    <h2>rafa teste Calculadora</h2>
+    
+    <input type="number" id="num1" placeholder="Primeiro número">
+    
+    <select id="operacao">
+        <option value="soma">Soma (+)</option>
+        <option value="subtracao">Subtração (-)</option>
+        <option value="multiplicacao">Multiplicação (*)</option>
+        <option value="divisao">Divisão (/)</option>
+    </select>
+    
+    <input type="number" id="num2" placeholder="Segundo número">
+    
+    <button onclick="calcular()">Calcular Resultado</button>
+
+    <div id="resultado">Resultado: -</div>
+</div>
+
+<script>
+    function calcular() {
+        // Captura os valores dos inputs
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const op = document.getElementById('operacao').value;
+        let res = 0;
+
+
+        // Executa a operação escolhida
+        switch(op) {
+            case 'soma': res = n1 + n2; break;
+            case 'subtracao': res = n1 - n2; break;
+            case 'multiplicacao': res = n1 * n2; break;
+            case 'divisao': 
+                res = n2 !== 0 ? n1 / n2 : "Erro: Divisão por zero"; 
+                break;
+        }
+
+        // Devolve o resultado para o HTML (DOM)
+        document.getElementById('resultado').innerText = "Resultado: " + res;
+    }
+</script>
+
+</body>
+</html>
